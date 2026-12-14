@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Washim District - Land Records & Tax Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div>
+        <h1>🏛️ Washim District Land Records Portal</h1>
+        <p class="subtitle">Land Registration & Property Tax Management System (Maharashtra)</p>
+      </div>
+      <div class="nav-actions">
+        <span id="queryTimeBadge" class="badge-time">Ready</span>
+        <!-- Logout button Step 8 me active hoga -->
+        <button id="logoutBtn" class="btn btn-outline hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary Cards Section -->
+    <section class="summary-grid">
+      <div class="card summary-card">
+        <span class="card-label">Total Records Found</span>
+        <h2 id="totalRecordsCard" class="card-value">0</h2>
+        <span class="card-sub">Filtered database count</span>
+      </div>
+
+      <div class="card summary-card tax-card">
+        <span class="card-label">Total Land Tax Amount</span>
+        <h2 id="totalTaxCard" class="card-value">₹ 0</h2>
+        <span class="card-sub">Aggregated from land_tax records</span>
+      </div>
+
+      <div class="card summary-card sale-card">
+        <span class="card-label">Total Property Sale Value</span>
+        <h2 id="totalSaleCard" class="card-value">₹ 0</h2>
+        <span class="card-sub">Aggregated from land_registration records</span>
+      </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="card filter-section">
+      <div class="filter-grid">
+        <div class="form-group">
+          <label for="yearFilter">Saal (Year)</label>
+          <select id="yearFilter">
+            <option value="all">All Years</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="talukaFilter">Taluka</label>
+          <select id="talukaFilter">
+            <option value="all">All Talukas</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="villageFilter">Gaon (Village)</label>
+          <select id="villageFilter">
+            <option value="all">All Villages</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="typeFilter">Record Type</label>
+          <select id="typeFilter">
+            <option value="all">All Types</option>
+            <option value="land_registration">Land Registration</option>
+            <option value="land_tax">Land Tax</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <div class="left-btns">
+          <button id="searchBtn" class="btn btn-primary">🔍 Search Records</button>
+          <button id="resetBtn" class="btn btn-secondary">Reset Filters</button>
+        </div>
+        <div class="right-btns">
+          <button id="exportBtn" class="btn btn-success">📥 Export CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table & Pagination Section -->
+    <section class="card table-section">
+      <div class="table-header">
+        <h3>Records List <span id="showingInfo" class="showing-text">(Showing 0 - 0 of 0)</span></h3>
+        <div class="page-size-box">
+          <span>Rows per page: <strong>50</strong></span>
+        </div>
+      </div>
+
+      <!-- Loading Indicator -->
+      <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <p>Database se records fetch ho rahe hain...</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Record Type</th>
+              <th>Year</th>
+              <th>Taluka</th>
+              <th>Village</th>
+              <th>Gat No.</th>
+              <th>Owner Name</th>
+              <th>Land Use</th>
+              <th>Area (Acre)</th>
+              <th>Date</th>
+              <th>Reg No. / Status</th>
+              <th class="num-col">Sale Value (₹)</th>
+              <th class="num-col">Stamp Duty (₹)</th>
+              <th class="num-col">Tax Amount (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody">
+            <tr>
+              <td colspan="14" class="empty-msg">Data load ho raha hai...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="pagination-bar">
+        <div id="pageInfo" class="page-info">Page 1 of 1</div>
+        <div class="page-buttons">
+          <button id="firstPageBtn" class="btn btn-page" disabled>« First</button>
+          <button id="prevPageBtn" class="btn btn-page" disabled>‹ Prev</button>
+          <button id="nextPageBtn" class="btn btn-page" disabled>Next ›</button>
+          <button id="lastPageBtn" class="btn btn-page" disabled>Last »</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
